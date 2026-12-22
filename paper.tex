@@ -1,0 +1,616 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Pair intersections and dense cores in the local transversal problem},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-616-local-transversals}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 616\quad / \quad LOCAL TRANSVERSALS}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Extremal set theory}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Article and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\Delta}
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ex}{\operatorname{ex}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\begin{document}
+\noindent{\color{ink}\sffamily\bfseries\LARGE Pair intersections and dense cores\\[3pt]
+in the local transversal problem\par}
+\medskip
+\noindent Javi Lopez\hfill 22 December 2026\par
+\bigskip
+\noindent\textbf{Abstract.}
+Let $\F$ be $r$-uniform, $r\ge3$, and suppose that every nonempty
+subfamily spanning at most $3r-3$ vertices has a common vertex.
+We prove that its transversal number is at most
+$\lceil(r+2)/(5+10^{-5})\rceil$. We also obtain the threshold $3r\ge16t$
+when $\tau(\F)>t$ and some set $K$ satisfies
+$3\min_{E\in\F}\abs{E\cap K}-\abs K\ge3t+2$.
+The first bound uses intersections of two actual edges to control errors in a
+splitting argument. The second allows those edges to overlap arbitrarily outside $K$.
+
+\section{Statements and method}
+
+A transversal meets every edge. Write $\tau$ for its minimum cardinality.
+We use the local hypothesis in the abstract throughout. Our results are
+partial answers to \href{https://www.erdosproblems.com/616}{Erd\H os problem 616}.
+\begin{thm}\label{main}
+For every positive integer $t$, if $\tau>t$, then
+\[
+             r+2>(5+10^{-5})t .
+\]
+In particular $\tau\le\lceil(r+2)/(5+10^{-5})\rceil$.
+\end{thm}
+\begin{thm}\label{sharp}
+Suppose $\tau>t\ge1$ with $t$ an integer. If a finite set $K$ satisfies
+$3\min_{E\in\F}\abs{E\cap K}-\abs K\ge3t+2$, then $3r\ge16t$.
+In particular this holds if every edge contains at least $2t+1$ points of a
+fixed $(3t+1)$-set.
+\end{thm}
+
+Erd\H os, Hajnal and Tuza \cite{eht} obtained the leading bounds $3/16$ and $1/5$.
+Davis \cite{davis} proved Theorem~\ref{main} with $10^{-8}$ in place of
+$10^{-5}$. The change is in the small correction to $5$. Theorem~\ref{sharp}
+requires an additional hypothesis.
+
+We first show that sufficiently dense traces on one set force an
+impossible pattern of pair intersections. To obtain such a set from the
+hypothesis of a counterexample to Theorem~\ref{main}, we use Davis's three
+lists, complementary exclusions and split comparison. We round the three
+lists simultaneously in pairs. Intersections of actual list entries then
+control all splits, including pairs whose intersections have to be trimmed.
+A comparison across two exchange sizes forces all balanced splits close to
+a single set. The dense trace argument finishes the proof.
+
+\section{Minimum intersections}
+
+We can work with a finite family. Indeed, if $\tau>t$, start with any edge,
+branch on its points, and at each node choose an edge avoiding all points
+on the branch so far, through depth $t$. A transversal of size at most $t$
+of these finitely many edges could be followed down the tree by selecting
+a new point at each level, an impossibility. The trace hypothesis in
+Theorem~\ref{sharp} persists on this subfamily.
+
+If edges $A_1,\ldots,A_j$ have empty intersection, their excess satisfies
+\[
+ \ex(A_1,\ldots,A_j):=\sum_i\abs{A_i}-\Big|\bigcup_i A_i\Big|
+   \le (j-3)r+2 .
+\]
+Repetitions are allowed. Every two edges meet, since $2r\le3r-3$.
+Every three meet as well, since otherwise their three pair intersections
+are disjoint and the excess is at least three. Thus the smallest pair
+intersection has size $m>t$ whenever $\tau>t$.
+
+Suppose $2r\le11t+1$, as we may in proving both theorems by contradiction.
+Recall the minimum-pair argument of \cite{eht}. For a pair with intersection
+of size $m$, cover the intersection by $j=\lceil m/t\rceil$ sets of size $t$
+in it and take an edge avoiding each set. Each new edge meets the original
+union in at least $m+t$ points. The resulting empty intersection gives
+\[
+  0<(j-1)r-(j+1)m-jt+3 .
+\]
+For $j\ge3$, using $m\ge(j-1)t+1$ bounds the right side by
+$-(j-3)(j-3/2)t+(3-j)/2\le0$. Hence $j=2$ and $3m+2t\le r+2$.
+Use integer parameters
+\[
+ m=t+s,\qquad z=r+2-5t=3s+\D,\qquad s\ge1,\quad \D\ge0 .
+\]
+If $A,B,C$ have at most $t$ common points, take an edge missing a $t$-set
+of $B\cap C$ containing those points. It meets $B\cup C$ in at least
+$2m-\abs{B\cap C}+t$ points. The excess bound on four edges implies
+\begin{equation}\label{three}
+             \abs{A\cap (B\cup C)}\le 2t+s+\D .
+\end{equation}
+
+\section{Propagating large intersections outside a set}
+
+\begin{lem}\label{core}
+Assume $\tau>t$ and $2r\le11t+1$. For a finite set $K$ write
+\[
+ k=\abs K,\quad h=\min_{E\in\F}\abs{E\cap K}=2t+c>0,\quad
+ \theta=r+3+k-4h .
+\]
+It is impossible that $\theta\le0$. For $\theta>0$ the three inequalities
+\begin{equation}\label{threecut}
+ 2\theta+c\ge0,\qquad 3\theta+c\le t,\qquad 2\theta+c+s\le t
+\end{equation}
+cannot all hold.
+\end{lem}
+\begin{proof}
+Every $t$ points can be avoided, so $k\ge h+t$. Call a pair of edges
+\emph{large} if they meet in at least $\theta$ points outside $K$.
+Every triple containing a large pair has more than $t$ common points.
+Indeed, otherwise an edge avoiding the triple intersection would give
+excess at least $4h-k+\theta=r+3$. If $\theta\le0$, all pairs are large,
+whereas an edge omitting $t$ points of a minimum pair leaves at most $s\le t$
+common points.
+
+Suppose now that $\theta>0$ and \eqref{threecut} holds. Choose
+$A$ attaining $h$. Put $C=A\cap K$ and $D=K\dif A$.
+We have $\theta\le t$ by the first two inequalities in \eqref{threecut}.
+Choose $W\subseteq D$ of size $\theta$ and two disjoint $(t-\theta)$-sets
+$T,U\subseteq C$, possible since $h\ge2(t-\theta)$.
+Take $H,J$ missing $W\cup T,W\cup U$, respectively.
+
+Inside $K$ the triple $A,H,J$ has at most $2\theta+c$ common points.
+Write $v$ for its number of common points outside $K$. If the triple has
+at most $t$ common points in total, a fourth edge can avoid all of them
+and at least $\min(\theta,t-2\theta-c-v)$ points of $W$. This lower bound
+is harmless if negative. Since $A,H,J$ all miss $W$, the excess is at least
+\[
+ 4h-k+2v+\min(\theta,t-2\theta-c-v)\ \ge\ 4h-k+\theta .
+\]
+Here $t-2\theta-c\ge\theta$. This is impossible. Consequently
+$v\ge t+1-2\theta-c\ge\theta$, so $A,J$ is large for every $J$ as above.
+
+In fact $A,H$ is large whenever $H$ misses $t-s$ points of $C$.
+Choose $U$ disjoint from these omissions, which is possible because
+$c+\theta+s\ge0$ (use $\theta=z+1-3c+(k-h-t)$ if $c<0$).
+Complete $U$ by a disjoint $T$ as before. The triple $A,H,J$ has more
+than $t$ common points, of which at most $c+s+\theta$ lie in $K$.
+The last inequality in \eqref{threecut} gives the assertion.
+
+Finally let $P=E\cap F$ be a minimum pair intersection and $q=\abs{P\cap C}$.
+Relabel to have $\abs{E\cap C}\le(h+q)/2$.
+Choose $H$ missing $s$ points of $P$, including $\min(s,q)$ in $C$,
+and a further $t-s$ points in $C$ chosen to hit $E\cap C$ as much as possible.
+Now $A,H,E$ have more than $t$ common points. Inside $K$ they have at most
+\[
+ \max\{0,(c+q+2\max(0,s-q))/2\}\ \le\ t-\theta
+\]
+since $q+2\max(0,s-q)\le t+s$. Thus $E,H$ is large. But
+$\abs{E\cap H\cap F}\le t$, a contradiction.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+If $3r<16t$, write $\delta=r-5t$, so $1\le\delta\le(t-1)/3$.
+Since $k\ge h+t$ and $3h-k\ge3t+2$, we have $c=1+b$ for $b\ge0$
+and $0\le k-h-t\le2b$. Hence $\theta\le\delta-b$.
+For $\theta>0$ we obtain $3\theta+c\le3\delta+1\le t$ and
+$2\theta+c+s\le2\delta+1+s\le t$, using $3s\le\delta+2$, so $s\le\delta$.
+This contradicts Lemma~\ref{core}.
+\end{proof}
+\section{Lists and pairs of representatives}
+
+For the rest of the proof assume, to the contrary, that $\tau>t$ and
+$r+2\le(5+10^{-5})t$. Thus $t\ge100000z$. We call a set of size $t$ a
+unit. A plus sign between sets denotes disjoint union. All sizes below are
+cardinalities, without normalization.
+
+\subsection{Lists on a pair}
+
+Let $\abs{B\cap C}=m+x$ with $0\le x\le4\D$. Write $P=B\cap C$ and
+$V=B\cup C$. Select $N$ disjoint $(s+x)$-subsets of $P$. For each of them
+choose one edge $E$ missing the rest of $P$, a unit. The resulting list has
+distinct entries since every triple meets. We only use lists with
+\begin{equation}\label{listN}
+               N\ge (t-38z)/(s+x)>20000 .
+\end{equation}
+This holds in particular if the selected subsets are packed greedily in
+$P$ outside a prescribed set of at most $38z$ points, until fewer than
+$s+x$ points remain there. For each entry put
+\[
+ l_E=s+x-\abs{P\cap E},\qquad
+ \lambda_E=l_E+(\abs{B\cap E}-m)+(\abs{C\cap E}-m).
+\]
+These numbers are nonnegative. By \eqref{three} applied to $B,C,E$,
+$l_E+\abs{B\cap E}-m\le\D$ and similarly for $C$. Also
+\begin{align}
+ \abs{E\cap V}&=2t+s-x+\lambda_E,\qquad
+ \abs{E\cap (V\dif P)}=2t-2x+\lambda_E+l_E . \label{entry}
+\end{align}
+For distinct entries $E,F$ the intersection of $B,C,E,F$ is empty.
+Counting excess, first on $B,C$ and then adding $E,F$, gives
+\begin{equation}\label{off}
+ \abs{(E\cap F)\dif V}\le\D+x-\lambda_E-\lambda_F .
+\end{equation}
+Using \eqref{entry} for both entries and averaging the two upper bounds
+for their overlap in $V\dif P$, one obtains
+$\abs{E\cap F}\le2t+\D-x$.
+
+For independent uniform draws, now allowing repetition, the expected
+overlap outside $V$ is at most
+\begin{equation}\label{v}
+ \D+x+\frac{3t+2s-2}{N}
+ \le v(x):=\D+4.01x+3.01s .
+\end{equation}
+Indeed $\abs{E\dif V}=3t+2s+\D+x-2-\lambda_E$, and
+$(3t+2s)/(t-38z)<3.01$. For two different lists and any region outside
+both defining unions, independent draws overlap there in expectation by
+at most the mean of their two bounds in \eqref{v}. Apply $2uv\le u^2+v^2$
+pointwise to the inclusion probabilities.
+
+\subsection{Rows}
+Draw a uniform ordered pair of distinct entries $E,F$ in one list.
+Retain it if $\abs{E\cap F}\le2t$ or if $E$ has at least $N/100$ other
+entries meeting it in more than $2t$ points. The probability of retention
+is at least $1-N/(100(N-1))>.989$.
+
+For a retained pair take $R=E\cap F$, trimming arbitrarily to size $2t$
+if larger. Call $R$ a row and set $a=2t-\abs R$, so $0\le a\le t$.
+For every edge $H$ we have
+\begin{equation}\label{rowhit}
+                         \abs{H\cap R}\ge t-a-\D .
+\end{equation}
+Indeed if $\abs{E\cap F\cap H}\le t$, \eqref{three} gives
+$\abs{(E\cap F)\dif H}\le t+\D$. Otherwise use that the trimming removes
+at most $\D$ points.
+
+Take any units $T,T'\subseteq R$ covering $R$, and edges $H,H'$ missing
+$T,T'$ respectively. In particular $H,H'$ are disjoint on $R$.
+We need two representatives $A,A'$ of $R$, chosen as follows.
+Write $\alpha=\abs{A\cap H}-m$, $\beta=\abs{A\cap H'}-m$,
+$c=\abs{A\cap H\cap H'}$, with analogous notation for $A'$.
+
+\smallskip\noindent\textbf{Untrimmed case.}
+Take $A,A'=E,F$. If $l=\abs{R\dif H}-t$ and
+$l'=\abs{R\dif H'}-t$, then
+\[
+ \alpha+l\le\D,\quad \beta+l'\le\D,\qquad
+ c\le\abs{(A\cap H)\dif R}=a+s+\alpha+l\le a+s+\D .
+\]
+The first two inequalities follow by applying \eqref{three} to $E,F,H$
+and $E,F,H'$ at the representative in question. These estimates also
+hold for $A'$.
+
+\smallskip\noindent\textbf{Trimmed case.}
+Here $a=0$. Choose $A,A'$ among the neighbours of $E$ meeting it in
+more than $2t$ points. We claim that two distinct such choices can be made
+with
+\begin{equation}\label{trim}
+ \abs{R\dif A}\le2\D,\quad
+ \alpha,\beta\le4\D,\quad c\le\abs{(A\cap H)\dif R}\le s+7\D
+\end{equation}
+and the same bounds for $A'$.
+
+For any such neighbour $A$, the part of $E\cap(V\dif P)$ missed by $A$
+has size at most $\D-x+l_E-\lambda_A$ by \eqref{entry} and \eqref{off}.
+The part of $R$ outside $V$ has size at most $\D+x-\lambda_E-\lambda_F$,
+and $R$ misses $P$. This proves the first inequality in \eqref{trim}.
+Two such neighbours meet in at most $5\D$ points outside $R$, since
+they share at least $2t-4\D$ points of $R$ and meet in at most $2t+\D$
+points in total.
+
+At most five neighbours have $c>t$. Six would occupy more than
+$6t-15\cdot5\D>r$ points of $H$ outside $R$, by the first two
+inclusion-exclusion terms. For all remaining neighbours use \eqref{three}
+on $A,H,H'$. Subtracting $\abs{A\cap H'\cap R}\ge t-3\D$, disjoint
+from $H$, gives $\alpha\le4\D$. Interchange $H$ and $H'$ for $\beta$.
+Subtracting $\abs{A\cap H\cap R}\ge t-3\D$ from $\abs{A\cap H}$ proves
+the final bound. There are more than enough neighbours by \eqref{listN}.
+
+\begin{lem}\label{rows}
+Rows $R,S$ of losses $a,b$ satisfy
+$\abs{R\cap S}\ge t-2a-2b-22z$.
+\end{lem}
+\begin{proof}
+Suppose $\abs{R\cap S}=t-d$ with $d>0$. Choose $T$ containing $R\cap S$,
+then $T'$ completing the cover of $R$. Take $H,H',A,A'$ as above.
+Each representative meets $S$ in at least $t-b-\D$ points, at most
+$t-d$ of them in $R$ and at most $a+s+7\D$ in $H\dif R$. By
+\eqref{rowhit}, $S\dif(R\cup H)$ has size at most $d+\D$, since
+$H\cap S\cap R$ is empty. The representatives overlap there by at most
+$5\D$. Hence $2(d-b-\D-a-s-7\D)\le d+\D+5\D$,
+giving $d\le2a+2b+2s+22\D$.
+\end{proof}
+
+A target $R^*$ is a set of size $2t$. If it is supported by a row $R$
+with $j=\abs{R^*\dif R}$, then $j\ge a$ and $\abs{R\dif R^*}=j-a$.
+Thus every edge meets $R^*$ in at least $t-j-\D$ points.
+Two targets with parameters $j,j'$ intersect in at least
+\begin{equation}\label{compare}
+                   t-2j-2j'-22z
+\end{equation}
+by Lemma~\ref{rows}. In choosing a supporting row we will repeatedly use
+the following estimate. If the expected deficit $\E\abs{R^*\dif E}$ of
+a single list entry is at most $b_0$, then some retained pair gives
+\begin{equation}\label{ret}
+                   j\le(2b_0+\D)/.989.
+\end{equation}
+Indeed the two entries before conditioning have uniform marginals, and
+trimming costs at most $\D$.
+\section{Three units}
+
+\begin{lem}[Rounding two lists]\label{round}
+On a finite set with at least $t$ elements let $f,g$ take values in $[0,1]$.
+Integrals here mean sums. Suppose
+\[
+ \int f\le t+e_f,\quad\int g\le t+e_g,\quad
+ \int fg\ge t-\beta,\qquad e_f,e_g\ge0 .
+\]
+There is a unit $X$ for which
+$t-\int_X f\le\beta+e_g+1$ and $t-\int_X g\le\beta+e_f+1$.
+\end{lem}
+\begin{proof}
+Put $f_p=pf+(1-p)g$ for $0\le p\le1$. Then
+\[
+ \max_{\abs X=t}\int_X f_p
+ \ge \int f_p f_{1-p}-pe_g-(1-p)e_f
+ \ge t-\beta-pe_g-(1-p)e_f .
+\]
+For the first inequality discard any mass of $f_{1-p}$ exceeding $t$,
+fill up to $t$ if needed, and compare with the $t$ largest values of $f_p$.
+The second follows from $f_p f_{1-p}=fg+p(1-p)(f-g)^2$.
+
+The convex hull of $(\int_X f,\int_X g)$ over units $X$ contains a point
+dominating $(t-\beta-e_g,t-\beta-e_f)$ coordinatewise. Otherwise strict
+separation from the translated positive quadrant would contradict the
+display for some $p$. Take a coordinatewise maximal such point. It is
+on a face supported by a nonnegative normal. For an axial normal take
+the dominating endpoint. Otherwise the face consists of mixtures of
+units maximizing $\int_X f_p$ for a fixed $0<p<1$. Join the two extreme
+units by swapping tied elements, staying on that face. Each swap
+changes each coordinate by at most one. At the first step crossing the
+desired first coordinate the second falls short by at most one.
+\end{proof}
+
+Choose a minimum pair and a third edge missing a unit in the intersection.
+Call these edges $A_1,A_2,A_3$, their union $U$ and the size of their triple intersection $q$.
+Use cyclic notation $\abs{A_j\cap A_k}=m+x_i$. Then $q\le s$ and
+$\sum x_i\le\D$ by \eqref{three} applied at the third edge.
+For each $i$ form a list on $A_j,A_k$ by packing the residual sets
+outside the common intersection. Write $D_i$ for a uniform entry, with
+independent draws from different lists. Each entry misses the common
+part. Put
+\[
+ w=\D+q-\sum_i x_i,\quad
+ G_i=((A_j\cap A_k)\dif A_i)+(A_i\dif(A_j\cup A_k)),\quad
+ d_i=\E\abs{D_i\cap G_i},\quad v_i=v(x_i).
+\]
+The three $G_i$ and the common part partition $U$.
+The quartet $A_1,A_2,A_3,D_i$ gives $\abs{D_i\cap U}\le2t+w$.
+By \eqref{entry}, at most $w-s+x_i$ of these points are outside
+$A_j\cup A_k$ and at most $s+x_i$ are in their intersection.
+Hence $d_i\le w+2x_i$.
+
+On $G_k$ the expected overlap of $D_i,D_j$ is at least $t-\beta_{ij}$
+where $\beta_{ij}=d_i+d_j+(v_i+v_j)/2$. Indeed the overlap on $G_i,G_j$
+costs at most $d_i+d_j$ in expectation and that outside $U$ is controlled
+by \eqref{v}. To bound the mean size of $D_i$ in $G_k$, deduct $d_i$
+and the expected overlap with $D_k$ on $G_j$ from $2t+w$. This gives
+\[
+ \E\abs{D_i\cap G_k}\le t+e_i,\qquad e_i=w+d_k+(v_i+v_k)/2 .
+\]
+Define $e_j$ symmetrically. Apply Lemma~\ref{round} to the two inclusion
+probabilities on $G_k$, which has room for a unit since the private
+part of $A_k$ has size at least $r-2m-\D\ge t$. The result is a unit
+$X_k\subseteq G_k$ with $\E\abs{X_k\dif D_i}\le\beta_{ij}+e_j+1$
+and its counterpart for $D_j$.
+
+Write $X,Y,Z$ for the three disjoint units. Adding the two estimates
+relevant to the $i$th list gives
+\begin{align*}
+ \E\abs{(X_j+X_k)\dif D_i}
+ &\le 2w+2\sum d_i+v_i+\tfrac32(v_j+v_k)+2s\\
+ &\le 8w+4z+10.015\sum x_i+2.04s\le14.015z .
+\end{align*}
+Here $1\le s$, $v_i=z+.01s+4.01x_i$, $w\le z-2s-\sum x_i$
+and $\sum x_i\le z$. By \eqref{ret} each of $X+Y,Y+Z,X+Z$
+has a supporting row with $j\le30z$.
+
+\section{Completing arbitrary splits}\label{completion}
+
+Fix a starting target $R^*=P+Q$, where $P,Q$ are any two units partitioning
+it. Fix a supporting row $R$ with $j\le30z$, $a=2t-\abs R$.
+Take units $T,T'$ in $R$ covering it with $P\cap R\subseteq T$,
+$Q\cap R\subseteq T'$. Indeed the remaining slots total $j$, of which
+$j-a$ suffice to include $R\dif R^*$. Fill any extra slots in the
+respective units from $R$. Take $H,H'$ and one representative $A$ as in
+Section 4, with parameters $\alpha,\beta,c$. Put
+\[
+ \gamma=\abs{H\cap H'}-m,\quad U=A\cup H\cup H',\quad
+ L_0=(H\cap H')\dif A,\qquad w=c+\D-\alpha-\beta-\gamma .
+\]
+Since $c\le38z<t$, \eqref{three} yields $\abs{L_0}\le t+\D$.
+Also $L_0$ misses $R$. Choose a unit $L$ outside $R^*$ with
+$\abs{L_0\dif L}\le\max(j,\D)$ by retaining as much of $L_0$ as possible.
+This is possible since $\abs{L_0\cap R^*}\le j$ and the ground set has
+at least $r$ points.
+
+Form lists on $A,H$ and $A,H'$ respectively by packing the residual sets
+outside the common part of $A,H,H'$. They satisfy \eqref{listN}.
+For independent entries $E,F$ in the two lists we show
+\begin{equation}\label{deficits}
+        \E\abs{(P+L)\dif E}\le230z,\qquad
+        \E\abs{(Q+L)\dif F}\le230z .
+\end{equation}
+
+First bound $\abs{T\dif E}$. In the untrimmed case, $\abs{R\cap E}\ge
+t-a-\D$ and at most $s+\alpha+l\le s+\D$ of these points lie outside $T$,
+using $R\subseteq A$ and $\abs{E\cap A\cap H}\le s+\alpha$.
+In the trimmed case the analogous cost is at most
+$s+4\D+2\D+\D$, allowing for $R\dif A$ and up to $\D$ extra omissions
+of $H$ on $R$ by \eqref{rowhit}. Thus
+\[
+ \abs{P\dif E}\le j+
+ \begin{cases}
+ a+s+2\D &\text{without trimming},\\
+ s+8\D &\text{with trimming}.
+ \end{cases}
+\]
+
+Next $\abs{E\cap U},\abs{F\cap U}\le2t+w$ by the quartet bound.
+Estimate the overlap of $E,F$ outside $L_0$ in four regions.
+\begin{enumerate}
+\item On $A\cap(H\cup H')$ the cost is at most $2s+\alpha+\beta$,
+using $E$ on $A\cap H$ and $F$ on $A\cap H'$.
+\item On the private part of $H'$ in the triple the cost is at most
+$w-s+\alpha$, by subtracting $\abs{E\cap(A\cup H)}\ge2t+s-\alpha$.
+Use $F$ on the private part of $H$. These two items together cost at most
+$2(c+\D-\gamma)$.
+\item On the private part of $A$ the cost is at most
+\[
+ \abs{E\cap A}-\abs{E\cap R}+\abs{R\dif A}
+ +\abs{R\dif(H\cup H')}\le 2a+s+4\D+\abs{R\dif A}.
+\]
+Indeed $\abs{E\cap A}\le m+\D$ by \eqref{three} on $A,H,E$,
+and $H,H'$ are disjoint on $R$, each meeting it in at least $t-a-\D$ points.
+\item Outside $U$ the expected cost is at most
+$(v(\alpha)+v(\beta))/2\le1.004z+2.005(\alpha+\beta)$ by \eqref{v}.
+\end{enumerate}
+Substitution bounds the total by $4a+13.02z$ without trimming and
+$39.05z$ with trimming. For instance in the former case use
+$c\le a+s+\D$, $\alpha,\beta\le\D$ and $3s+\D=z$.
+As $\abs{E\cap F}\ge m$, the same bounds apply to $t-\E\abs{E\cap L_0}$.
+Moving to $L$ costs at most $\max(j,\D)$. With $a\le j\le30z$ this proves
+\eqref{deficits}, including the symmetric estimate.
+
+Apply \eqref{ret} to each list separately. For every split there is
+one common completion $L$ such that both $P+L$ and $Q+L$ have support
+parameter $j\le470z$. Hence the starting targets and all these completed
+targets, by \eqref{compare}, satisfy
+\begin{equation}\label{eta}
+ \abs{S\cap S'}\ge t-\eta,\quad
+ \abs{S\cap H}\ge t-471z,\qquad \eta=1902z ,
+\end{equation}
+for any two targets $S,S'$ and any edge $H$.
+\section{Two exchange sizes}
+
+Let $K=X+Y+Z$. For $I\subset X,J\subset Y$ of equal size at most
+$a=\lfloor t/2\rfloor$, split $X+Y$ into the units
+\[
+ P=(X\dif I)+J,\qquad Q=I+(Y\dif J).
+\]
+Choose a common completion $L_Z(I,J)$ as above. Make these choices for
+all three pairs of starting units, with the arguments indexed by their
+units. The same choice is used on swapping their order. Write
+\[
+ D_Z=Z\dif L_Z,\qquad E_Z=L_Z\dif Z,\qquad
+ d_Z=\abs{D_Z}=\abs{E_Z}.
+\]
+Thus $E_Z$ lies outside $K$. Use analogous notation for the other pairs.
+Comparing $P+L_Z$ with $Y+Z$ gives $d_Z\le\abs I+\eta$.
+
+Let $I\subseteq I'\subset X$, $\abs J=\abs I$, and $N\subset Z$ with
+$\abs N=\abs{I'}\le a$. Compare the two targets
+\[
+ (X\dif I)+J+L_Z(I,J),\qquad I'+(Z\dif N)+L_Y(I',N).
+\]
+Their overlap in the three units has sizes $\abs{I'}-\abs I$,
+$\abs J-\abs{J\cap D_Y}$ and $t-\abs{I'}-d_Z+\abs{N\cap D_Z}$.
+Thus \eqref{eta} gives
+\begin{equation}\label{cross}
+ \abs{J\cap D_Y}-\abs{N\cap D_Z}+d_Z-\abs{E_Z\cap E_Y}\le\eta .
+\end{equation}
+For $I'=I$ the roles can be reversed, recovering the equal-size
+comparison of Davis \cite{sym}. Adding gives $\abs{d_Z-d_Y}\le2\eta$.
+Dropping the nonnegative last difference in \eqref{cross} also shows that
+the three numbers
+\begin{equation}\label{scalar}
+ \abs{I\cap D_X(J,N)},\quad\abs{J\cap D_Y(I,N)},\quad
+ \abs{N\cap D_Z(I,J)}
+\end{equation}
+differ by at most $\eta$ when all arguments have the same size.
+
+\begin{lem}\label{balanced}
+For every exchange of size $a$, the missing size is at most $4\eta$.
+\end{lem}
+\begin{proof}
+Suppose for example $d=\abs{D_Y(I,N)}>4\eta$. Choose an $a$-set
+$I'$ disjoint from $I$ in $X$. Write $d'=\abs{D_Y(I',N)}$.
+For every $a$-set $J$ in $Y$, \eqref{scalar} gives
+\begin{equation}\label{dichotomy}
+ \abs{J\cap D_Y(I,N)}+\abs{J\cap D_Y(I',N)}
+ \le\abs{D_X(J,N)}+2\eta\le\min(d,d')+4\eta .
+\end{equation}
+If the two missing sets have union of size at most $a$, take $J$ covering
+it, a contradiction. Otherwise take $J$ in their union, obtaining
+$d,d'\ge a-4\eta$. Thus each missing size above $4\eta$ is at least
+$a-4\eta$. In fact all missing sizes at this scale are at least
+$a-4\eta$. For a fixed argument, changing the other argument to one
+in the third unit changes size by at most $2\eta$, and $a>15\eta$.
+These moves connect all argument pairs, since they are moves between
+incident edges of different types in the complete tripartite graph on
+the three classes of $a$-sets.
+
+Choose $a$-sets $I_1,I_2$ with intersection size $b=4\eta$ and disjoint
+$a$-sets $N_1,N_2$ in $Z$. Here $I_i\subset X$ and all sizes are integral.
+Consider the four subsets $D_Y(I_i,N_j)$ of $Y$. We bound their six
+pairwise overlaps.
+\begin{itemize}
+\item For fixed $I_i$ the overlap is at most $3\eta$. Indeed the first
+bound of \eqref{dichotomy} with the units permuted is at most $a+3\eta$.
+Maximizing the left side over $J$ gives $a$ plus the overlap if the union
+has size at least $a$ and the overlap is at most $a$. The other cases
+would give at least $\min(2a,2(a-4\eta))>a+3\eta$.
+\item For fixed $N_j$ the overlap is at most $3\eta+b$. The same argument
+applies because counting points of $D_X$ in both $I_1,I_2$ costs at most
+$b$ extra, and $2(a-4\eta)>a+3\eta+b$.
+\item When both indices differ the overlap is at most $3\eta$.
+Otherwise take a subset $J$ of that overlap of size $b'$ equal to the
+smaller of $b$ and the overlap size. Take $I\subseteq I_1\cap I_2$
+of size $b'$. Apply \eqref{cross} to this smaller exchange and to
+each of the two larger ones. It gives
+$\abs{N_j\cap D_Z(I,J)}\ge b'-\eta$ for both $j$.
+Their sum is at most $d_Z(I,J)\le b'+\eta$, contradicting $b'>3\eta$.
+\end{itemize}
+The union of the four sets therefore has size at least
+$4(a-4\eta)-2(3\eta+7\eta+3\eta)=4a-42\eta>t$,
+using $4a\ge 2t-2$ and $t\ge100000z$. This contradicts containment in $Y$.
+\end{proof}
+
+\section{Conclusion of the bound}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Remove from $K$ a unit made of $t-a$ points of one starting unit
+and $a$ points of another. Its complement in $K$ meets every edge in
+at least $t-\Gamma$ points, where
+$\Gamma=471z+4\eta=8079z$. Indeed the complement differs from a completed
+target by replacing at most $4\eta$ elements by Lemma~\ref{balanced}.
+
+For any edge $H$ let $x\ge y\ge w$ be its intersection sizes with the
+three units. By \eqref{eta} on the starting targets, $y+w\ge t-471z$.
+Remove a unit as above that contains $\min(x,t-a)$ of the first hits
+and $\min(y,a)$ of the second. These two contributions
+sum to at least $2\min(y,a)\ge t-471z$, since $2y\ge y+w$ and
+$2a\ge t-1$. Consequently $h=\min_{H\in\F}\abs{K\cap H}\ge2t-8550z$.
+Also $h\le 2t$ by avoiding a unit of $K$.
+
+Set $d=2t-h$. Lemma~\ref{core} applies with $c=-d$ and
+$\theta=z+1+4d$. Indeed $2\theta+c\ge0$ and
+\[
+  2\theta+c+s\le3\theta+c=3z+3+11d
+      \le94053z+3\le t .
+\]
+This is the required contradiction. Taking $t$ equal to the ceiling
+in the statement gives the transversal bound.
+\end{proof}
+
+\paragraph{Verification and attribution.}
+The proof above is self-contained. The
+\href{\repo}{GitHub repository} contains the article source,
+exact arithmetic checks, finite tests and Lean files. For finite families,
+Lean proves Theorem~\ref{sharp} and the end of Theorem~\ref{main} from
+the bound $h\ge2t-8550z$ on a set of size $3t$. The construction of
+this set in Sections 4--8 and the finite reduction are written arguments.
+The minimum-pair argument, the list method
+and the equal-size comparison follow \cite{eht,davis,sym}. Davis's
+discussion of sunflower tests \cite{discussion} motivated the common
+omission in Lemma~\ref{core}. Javi Lopez used OpenAI Codex extensively
+in the research, proof development, testing and writing. Anthropic Claude
+reviewed earlier arguments, including an error term outside the union
+and the averaging of two list estimates.
+
+\begin{thebibliography}{9}
+\bibitem{eht} P. Erd\H os, A. Hajnal and Z. Tuza,
+\href{https://doi.org/10.1016/0097-3165(91)90074-Q}{Local constraints ensuring small representing sets}.
+\emph{J. Combin. Theory Ser. A} \textbf{58} (1991), 78--84.
+\bibitem{davis} C. Davis, \href{https://itsdavis.com/solved-conjectures/results/erdos-616-local-transversals/linear-errors/}{Erd\H os--Hajnal--Tuza local transversal problem. Linear errors}.
+\emph{Solved conjectures}, 2026.
+\bibitem{sym} C. Davis, \href{https://itsdavis.com/solved-conjectures/results/erdos-616-local-transversals/split-symmetry/}{Split symmetry}.
+\emph{Solved conjectures}, 2026.
+\bibitem{discussion} C. Davis and contributors,
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/1019}{Discussion of the local transversal problem},
+\emph{solved-conjectures}, issue 1019, 2026.
+\end{thebibliography}
+\end{document}
