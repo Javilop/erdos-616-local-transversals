@@ -16,6 +16,7 @@ jobs:
           persist-credentials: false
       - run: sha256sum --check SHA256SUMS
       - run: python3 -B checks/constants.py
+      - run: python3 -B checks/near_core.py
       - name: Install TeX and Poppler
         run: |
           sudo apt-get update -qq

@@ -51,6 +51,10 @@ for the previous obstruction.
   lemma on 323,847 small inputs and the mixed-size intersection identity
   on 30,708 configurations. These are finite cross-checks.
 
+## Finite checks of the near-core construction
+
+The [worked examples](checks/near_core.md) use two explicit local families with $(t,r)=(3,17)$ and $(4,22)$. The [script](checks/near_core.py) follows trimming, completion, exchanges and deletion. It tests 135 splits and 3,948 nested comparisons and rejects 14 altered inputs or identities. The two examples give minimum core hits 6 and 8. Both lie outside the large-parameter contradiction regime. The general argument for the constant in Sections 4–8 is written.
+
 ## Reproduce
 
 From the repository root on Linux or macOS with Python 3.10+, Lean and
@@ -59,6 +63,7 @@ Lake 4.36.0, Poppler and either Tectonic or pdfLaTeX:
 ```sh
 shasum -a 256 -c SHA256SUMS     # or sha256sum -c SHA256SUMS
 python3 -B checks/constants.py
+python3 -B checks/near_core.py
 bash checks/build.sh
 cd formal
 export LEAN_NUM_THREADS=2
